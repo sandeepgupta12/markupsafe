@@ -12,8 +12,7 @@ from markupsafe import _native
 try:
     from markupsafe import _speedups
 except ImportError:
-    _speedups = None  # type: ignore
-
+    _speedups = _native  # fallback to native implementation
 
 def pytest_report_header() -> list[str]:
     """Return a list of strings to be displayed in the header of the report."""
