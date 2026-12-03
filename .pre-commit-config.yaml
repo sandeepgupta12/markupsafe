@@ -4,6 +4,7 @@ repos:
     hooks:
       - id: ruff
       - id: ruff-format
+        args: [--no-fix]
   - repo: https://github.com/astral-sh/uv-pre-commit
     rev: 0f4b65a503cc866b9b5e62dda2020f7943b01a65  # frozen: 0.12.22
     hooks:
