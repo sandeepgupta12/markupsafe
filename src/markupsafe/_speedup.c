@@ -39,7 +39,7 @@ static struct PyModuleDef speedupmodule = {
 };
 
 PyMODINIT_FUNC
-PyInit__speedup(void)
+PyInit__speedups(void)
 {
     return PyModule_Create(&speedupmodule);
 }
