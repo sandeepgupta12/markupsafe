@@ -4,10 +4,12 @@ import collections.abc as cabc
 import string
 import typing as t
 
+# Updated import with fallback for missing compiled speedup module
 try:
-    from ._speedups import _escape_inner
-except ImportError:
-    from ._native import _escape_inner
+    from ._speedups import _escape_inner  # type: ignore[attr-defined]
+except Exception:  # pragma: no cover
+    # Fallback to pure‑python implementation if the compiled extension is unavailable
+    from ._native import _escape_inner  # type: ignore[attr-defined]
 
 if t.TYPE_CHECKING:
     import typing_extensions as te
